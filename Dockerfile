@@ -1,11 +1,19 @@
-FROM node:22-alpine
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
-COPY server.js .
+COPY package.json  ./
+RUN npm ci
 
-ENV PORT=8002
+COPY tsconfig.json ./
+COPY src ./src
 
-EXPOSE 8002
+RUN npm run build
 
-CMD ["node", "server.js"]
+FROM node:22-alpine AS runtime
+
+WORKDIR /app
+
+COPY --from=build /app/dist ./dist
+
+CMD ["node", "dist/main.js"]
