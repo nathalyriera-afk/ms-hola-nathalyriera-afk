@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-hola-config
+  namespace: vm-alumno-04
+data:
+  PORT: "8002"
+  APP_ENV: "production"

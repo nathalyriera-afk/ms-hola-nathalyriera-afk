@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-hola-app
+  namespace: vm-alumno-04
+  labels:
+    app: ms-hola-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-hola-app
+  template:
+    metadata:
+      labels:
+        app: ms-hola-app
+    spec:
+      containers:
+        - name: ms-hola-app
+          image: nriera84/ms-hola-imagen:49471828567
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 1000m
+              memory: 2Gi
+          ports:
+            - containerPort: 8002
+          envFrom:
+            - configMapRef:
+                name: ms-hola-config
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: 8002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
