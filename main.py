@@ -18,4 +18,5 @@ class HolaHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = HTTPServer(("0.0.0.0", 8002), HolaHandler)
+    print("Servidor ms-hola escuchando en el puerto 8002")
     server.serve_forever()
