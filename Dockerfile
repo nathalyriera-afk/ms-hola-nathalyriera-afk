@@ -1,3 +1,7 @@
-FROM alpine:3.21
+FROM python:3.13-slim
 
-CMD ["echo", "hola mundo ms-hola"]
+WORKDIR /app
+
+COPY main.py .
+
+CMD ["python", "main.py"]
