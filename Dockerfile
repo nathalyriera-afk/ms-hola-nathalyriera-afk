@@ -1,5 +1,11 @@
-FROM alpine:latest
+FROM node:22-alpine
 
-COPY ./app
+WORKDIR /app
 
-CMD ["echo","/app/hola"]
+COPY server.js .
+
+ENV PORT=8002
+
+EXPOSE 8002
+
+CMD ["node", "server.js"]
