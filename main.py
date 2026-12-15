@@ -3,7 +3,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 class HolaHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
-        body = b"ok" if self.path == "/livez" else b"hola ms-hola"
+        if self.path == "/livez":
+            body = b"ok"
+        elif self.path == "/hola":
+            body = b"chao"
+        else:
+            body = b"hola ms-hola"
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
