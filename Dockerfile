@@ -1,4 +1,5 @@
 FROM alpine:latest
 
+COPY ./app
 
-CMD ["echo","hola mundo"]
+CMD ["echo","/app/hola"]
