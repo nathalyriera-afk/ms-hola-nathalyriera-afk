@@ -20,6 +20,6 @@ jobs:
           username: nriera84
           password: ${{ secrets.DOCKERHUB_PAT2 }}
       - name: Build Docker image
-        run: docker build --file Dockerfile.python --tag nriera84/ms-hola-imagen:${{ github.run_id}} .
+        run: docker build --file Dockerfile --tag nriera84/ms-hola-imagen:${{ github.run_id}} .
       - name: Push Docker image
         run: docker push nriera84/ms-hola-imagen:${{ github.run_id }}
