@@ -1,10 +1,10 @@
-# ms-hola
+# ms-hola-nathalyriera-afk
 
-Proyecto Python mínimo que imprime `hola mundo`.
+Servicio HTTP en Python que responde `hola ms-hola` a las solicitudes GET.
+El endpoint `/livez` devuelve `ok` para la sonda de Kubernetes.
 
-Para construir y ejecutar la imagen:
-
-```sh
+```powershell
 docker build -t ms-hola .
-docker run --rm ms-hola
+docker run --rm -p 8002:8002 ms-hola
+curl http://localhost:8002/
 ```
