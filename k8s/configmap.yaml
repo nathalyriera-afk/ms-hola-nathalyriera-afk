@@ -3,5 +3,6 @@ kind: ConfigMap
 metadata:
   name: ms-hola-config
   namespace: nriera-2-dev
-  data:
+
+data:
   CHAO_URL: "http://ms-chao-service.nriera-2-dev.svc.cluster.local:8001"
