@@ -3,6 +3,5 @@ kind: ConfigMap
 metadata:
   name: ms-hola-config
   namespace: vm-alumno-04
-data:
-  PORT: "8002"
-  APP_ENV: "production"
+  data:
+  CHAO_URL: "http://ms-chao-service.nriera-2-dev.svc.cluster.local:8001"

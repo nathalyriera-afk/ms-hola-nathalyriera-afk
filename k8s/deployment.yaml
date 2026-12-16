@@ -2,9 +2,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ms-hola-app
-  namespace: nriera-2-dev
+  namespace: vm-alumno-04
   labels:
     app: ms-hola-app
+    app.kubernetes.io/part-of: proyecto-final
 spec:
   replicas: 1
   selector:
@@ -14,6 +15,7 @@ spec:
     metadata:
       labels:
         app: ms-hola-app
+        app.kubernetes.io/part-of: proyecto-final
     spec:
       containers:
         - name: ms-hola-app
@@ -25,7 +27,7 @@ spec:
               memory: 64Mi
             limits:
               cpu: 200m
-              memory: 1282Mi
+              memory: 128Mi
           ports:
             - containerPort: 8002
           envFrom:
