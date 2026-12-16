@@ -1,0 +1,18 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ms-hola-route
+  namespace: nriera-2-dev
+  labels:
+    app: ms-hola-app
+    app.kubernetes.io/part-of: proyecto-final
+spec:
+  to:
+    kind: Service
+    name: ms-hola-service
+    weight: 100
+  port:
+    targetPort: 8002
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
